@@ -1,0 +1,63 @@
+/* Minimal FullCalendar styles to satisfy layout and basic appearance. */
+/* Sourced for structure; simplified for the app. */
+
+:root {
+  --fc-bg: transparent;
+  --fc-border-color: #e5e7eb;
+  --fc-btn-bg: #27272a;
+  --fc-btn-border: #3f3f46;
+  --fc-btn-color: #ffffff;
+}
+
+.fc {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: inherit;
+}
+
+/* Toolbar */
+.fc .fc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.fc .fc-toolbar-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+.fc .fc-button {
+  background-color: var(--fc-btn-bg);
+  border: 1px solid var(--fc-btn-border);
+  color: var(--fc-btn-color);
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+.fc .fc-button:hover { opacity: 0.95; }
+
+/* DayGrid layout basics */
+.fc .fc-daygrid-day-frame { padding: 0.5rem; }
+.fc .fc-daygrid-day-number { font-size: 0.95rem; color: inherit; }
+.fc .fc-daygrid-day { min-height: 4.5rem; }
+
+/* Events */
+.fc .fc-event {
+  display: block;
+  margin: 2px 0;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  color: white;
+  font-size: 0.85rem;
+}
+
+/* Responsive calendar container */
+.fc .fc-scroller { overflow: visible; }
+
+/* Basic borders */
+.fc .fc-daygrid-day-top { border-bottom: 1px solid var(--fc-border-color); }
+
+/* Small utility */
+.fc-rtl { direction: rtl; }
