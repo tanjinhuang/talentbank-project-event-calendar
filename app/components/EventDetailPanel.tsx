@@ -26,13 +26,17 @@ export default function EventDetailPanel(
                     <CapacityBadge status={event.capacityStatus} />
                 )}
                 <h3 className="font-semibold text-gray-600 mb-2">Register Interest</h3>
-                {/* Conditionally show form or full message */}
-                {event.capacityStatus === 'Full' ? (
+                {/* Conditionally show form, full, or cancelled message */}
+                {event.status === 'cancelled' ? (
+                    <p className="text-red-600 font-medium">
+                        This event has been cancelled — registration closed
+                    </p>
+                ) : event.capacityStatus === 'Full' ? (
                     <p className="text-red-600 font-medium">
                         This event is full
                     </p>
                 ) : (
-                    <RegisterInterestForm eventId={event.id} />
+                    <RegisterInterestForm eventId={event.id} eventStatus={event.status} />
                 )}
             </div>
         </div>

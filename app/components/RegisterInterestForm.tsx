@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 
 export default function RegisterInterestForm(
-  { eventId }: { eventId: string }
+  { eventId, eventStatus }: { eventId: string; eventStatus?: string }
 ) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -12,6 +12,7 @@ export default function RegisterInterestForm(
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (eventStatus === 'cancelled') return
     const supabase = createClient()
     // Insert registration into the database
     await supabase
@@ -33,8 +34,9 @@ export default function RegisterInterestForm(
         onChange={(e) => setEmail(e.target.value)} required
         className="border rounded text-gray-600 px-3 py-2 w-full" />
       <button type="submit"
-        className="bg-blue-600 text-white px-4 py-2 rounded">
-        Register Interest
+        disabled={eventStatus === 'cancelled'}
+        className={`px-4 py-2 rounded ${eventStatus === 'cancelled' ? 'bg-gray-400 text-white cursor-not-allowed' : 'bg-blue-600 text-white'}`}>
+        {eventStatus === 'cancelled' ? 'Registration Closed' : 'Register Interest'}
       </button>
     </form>
   )
