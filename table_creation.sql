@@ -1,26 +1,16 @@
--- 1. Create the venues table first so other tables can reference it
-create table venues (
-  id uuid primary key default gen_random_uuid(),
-  name text not null,
-  state text,
-  created_at timestamptz default now()
-);
-
--- 2. Create ENUM types for event type and status to enforce valid options cleanly
-create type event_type_enum as enum ('Physical', 'Virtual', 'Hybrid');
-create type event_status_enum as enum ('Draft', 'Published', 'Filling Fast', 'Sold Out', 'Postponed', 'Cancelled');
-
--- 3. Create the events table referencing the venues table and enums
+-- Create the events table to store career fair details
 create table events (
   id uuid primary key default gen_random_uuid(),
   title text not null,
   date_start date not null,
   date_end date not null,
-  venue_id uuid references venues(id) on delete set null,
-  event_type event_type_enum not null default 'Physical',
-  status event_status_enum not null default 'Draft',
+  venue text,
+  state text,
+  category text,
+  audience text,
+  field text,
+  status text default 'active',
   capacity integer,
-  registered_count integer,
   description text,
   created_at timestamptz default now()
 );
@@ -33,3 +23,11 @@ create table registrations (
   email text not null,
   created_at timestamptz default now()
 );
+
+-- Seeding events
+INSERT INTO events (title, date_start, date_end, venue, state, category, audience, field, status, capacity, description)
+VALUES
+  ('KL Tech Career Fair 2026', '2026-09-15', '2026-09-15', 'KLCC Convention Centre', 'Kuala Lumpur', 'Meet Employers', 'For Candidates', 'Technology', 'active', 200, 'Meet top tech employers in KL.'),
+  ('Penang Networking Night', '2026-09-22', '2026-09-22', 'Penang Digital Library', 'Penang', 'Networking', 'Open to All', 'Open to all fields', 'active', 100, 'Network with professionals across industries.'),
+  ('Johor Mentorship Day', '2026-10-05', '2026-10-05', 'Johor Innovation Hub', 'Johor', 'Get Mentored', 'For Candidates', 'Engineering', 'active', 50, 'One-on-one mentorship sessions with industry leaders.'),
+  ('Selangor Skills Workshop', '2026-10-12', '2026-10-12', 'Shah Alam Convention Centre', 'Selangor', 'Learn Skills', 'Open to All', 'Technology', 'active', 80, 'Hands-on workshops for in-demand tech skills.');
