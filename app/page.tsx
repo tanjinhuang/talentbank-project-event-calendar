@@ -8,7 +8,6 @@ export default async function Home() {
   const { data: events } = await supabase
     .from('events')
     .select('*')
-    .eq('status', 'active')
 
   return (
     <main className="max-w-6xl mx-auto p-8">
