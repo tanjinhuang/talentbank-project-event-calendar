@@ -39,6 +39,8 @@ export default function CalendarView({ events }: { events: any[] }) {
     end: event.date_end,
     backgroundColor: categoryColors[event.category] || '#6b7280',
     borderColor: categoryColors[event.category] || '#6b7280',
+    // When mapping events to FullCalendar format, add className for cancelled
+    className: event.status === 'cancelled' ? 'line-through opacity-50' : '',
   }))
   return (
     <div>
