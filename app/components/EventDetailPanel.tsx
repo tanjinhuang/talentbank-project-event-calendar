@@ -1,0 +1,28 @@
+'use client'
+
+import RegisterInterestForm from './RegisterInterestForm'
+
+export default function EventDetailPanel(
+  { event, onClose }: { event: any; onClose: () => void }
+) {
+  return (
+    <div className="fixed inset-0 bg-black/50 flex justify-end z-50"
+      onClick={onClose}>
+      <div className="bg-white w-96 p-6 overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}>
+        <button onClick={onClose} className="text-gray-500 float-right">
+          Close
+        </button>
+        <h2 className="text-xl font-bold mb-2">{event.title}</h2>
+        <p className="text-sm text-gray-600 mb-1">
+          {event.date_start} to {event.date_end}
+        </p>
+        <p className="text-sm text-gray-600 mb-1">{event.venue}</p>
+        <p className="text-sm text-gray-600 mb-3">{event.state}</p>
+        <p className="mb-4">{event.description}</p>
+        <h3 className="font-semibold mb-2">Register Interest</h3>
+        <RegisterInterestForm eventId={event.id} />
+      </div>
+    </div>
+  )
+}
