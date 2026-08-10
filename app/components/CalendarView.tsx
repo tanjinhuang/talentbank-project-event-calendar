@@ -65,16 +65,16 @@ export default function CalendarView({ events }: { events: any[] }) {
         <div>
             <div className="flex gap-4 mb-6 flex-wrap">
                 <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="border rounded px-3 py-2">
-                    <option value="">All Categories</option>
-                    {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+                    <option value="" className="bg-black text-white">All Categories</option>
+                    {categories.map((c) => <option key={c} value={c} className="bg-black text-white">{c}</option>)}
                 </select>
                 <select value={selectedAudience} onChange={(e) => setSelectedAudience(e.target.value)} className="border rounded px-3 py-2">
-                    <option value="">All Audiences</option>
-                    {audiences.map((a) => <option key={a} value={a}>{a}</option>)}
+                    <option value="" className="bg-black text-white">All Audiences</option>
+                    {audiences.map((a) => <option key={a} value={a} className="bg-black text-white">{a}</option>)}
                 </select>
                 <select value={selectedState} onChange={(e) => setSelectedState(e.target.value)} className="border rounded px-3 py-2">
-                    <option value="">All States</option>
-                    {states.map((s) => <option key={s} value={s}>{s}</option>)}
+                    <option value="" className="bg-black text-white">All States</option>
+                    {states.map((s) => <option key={s} value={s} className="bg-black text-white">{s}</option>)}
                 </select>
             </div>
             <FullCalendar

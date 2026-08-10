@@ -30,7 +30,7 @@ export default function EventForm({ mode, initialData }: EventFormProps) {
         category: initialData?.category || '',
         audience: initialData?.audience || '',
         field: initialData?.field || '',
-        capacity: initialData?.capacity || 0,
+        capacity: initialData?.capacity || '',
         description: initialData?.description || '',
     })
 
@@ -124,25 +124,25 @@ export default function EventForm({ mode, initialData }: EventFormProps) {
             <select name="state" value={formData.state} onChange={handleChange} onBlur={handleConflictCheck}
                 className="w-full border p-2 rounded">
                 <option value="">Select state</option>
-                {STATES.map(s => <option key={s} value={s}>{s}</option>)}
+                {STATES.map(s => <option key={s} value={s} className="bg-black text-white">{s}</option>)}
             </select>
             <select name="category" value={formData.category} onChange={handleChange} 
                 className="w-full border p-2 rounded">
                 <option value="">Select category</option>
-                {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                {CATEGORIES.map(c => <option key={c} value={c} className="bg-black text-white">{c}</option>)}
             </select>
             <select name="audience" value={formData.audience} onChange={handleChange}
                 className="w-full border p-2 rounded">
                 <option value="">Select audience</option>
-                {AUDIENCES.map(a => <option key={a} value={a}>{a}</option>)}
+                {AUDIENCES.map(a => <option key={a} value={a} className="bg-black text-white">{a}</option>)}
             </select>
             <select name="field" value={formData.field} onChange={handleChange}
                 className="w-full border p-2 rounded">
                 <option value="">Select field</option>
-                {FIELDS.map(f => <option key={f} value={f}>{f}</option>)}
+                {FIELDS.map(f => <option key={f} value={f} className="bg-black text-white">{f}</option>)}
             </select>
             <input name="capacity" type="number" value={formData.capacity}
-                onChange={handleChange} placeholder="Capacity"
+                onChange={handleChange} placeholder="Capacity" min="0"
                 className="w-full border p-2 rounded" />
             <textarea name="description" value={formData.description}
                 onChange={handleChange} placeholder="Event description"

@@ -39,7 +39,7 @@ export default function AdminEventList({ events }: AdminEventListProps) {
       </div>
       <table className="w-full border-collapse border">
         <thead>
-          <tr className="bg-gray-100">
+          <tr className="bg-black">
             <th className="border p-2 text-left">Title</th>
             <th className="border p-2">Start</th>
             <th className="border p-2">End</th>

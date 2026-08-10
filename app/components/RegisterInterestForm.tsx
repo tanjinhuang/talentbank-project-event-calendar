@@ -25,13 +25,13 @@ export default function RegisterInterestForm(
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
+    <form onSubmit={handleSubmit} className="space-y-3 text-gray-600">
       <input type="text" placeholder="Your name" value={name}
         onChange={(e) => setName(e.target.value)} required
-        className="border rounded px-3 py-2 w-full" />
+        className="border rounded text-gray-600 px-3 py-2 w-full" />
       <input type="email" placeholder="Your email" value={email}
         onChange={(e) => setEmail(e.target.value)} required
-        className="border rounded px-3 py-2 w-full" />
+        className="border rounded text-gray-600 px-3 py-2 w-full" />
       <button type="submit"
         className="bg-blue-600 text-white px-4 py-2 rounded">
         Register Interest
